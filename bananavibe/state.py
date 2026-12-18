@@ -31,7 +31,7 @@ def machine_dir(workspace: Path) -> Path | None:
         if os.environ.get(var) and value.is_absolute():  # a relative value would depend on the current directory
             base = value
             break
-    path = base / "bananavibe" / hashlib.sha1(str(workspace).encode()).hexdigest()[:16]
+    path = base / "bananavibe" / hashlib.sha1(str(workspace).encode(), usedforsecurity=False).hexdigest()[:16]
     try:
         path.mkdir(parents=True, exist_ok=True, mode=0o700)  # backups may include service.env (API keys)
         try:

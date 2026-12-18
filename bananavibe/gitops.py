@@ -261,7 +261,7 @@ def fingerprint(repo: Path, max_entries: int = 20000) -> str:
     agent has left huge uncommitted files behind (no diff is computed).
     """
     status = git(repo, NO_LOCKS, "status", "--porcelain=v1", "-z", "--untracked-files=all").stdout
-    h = hashlib.sha1(status.encode(errors="replace"))
+    h = hashlib.sha1(status.encode(errors="replace"), usedforsecurity=False)
     for i, entry in enumerate(status.split("\0")):
         if i >= max_entries:
             break

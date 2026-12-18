@@ -513,7 +513,7 @@ class Supervisor:
 
     def _workspace_fingerprint(self, limit: int = 50000) -> str:
         """Progress detection for workspaces without git: names, sizes and times of the files."""
-        h = hashlib.sha1()
+        h = hashlib.sha1(usedforsecurity=False)
         n = 0
         for root, dirs, files in os.walk(self.paths.workspace):
             dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
@@ -532,7 +532,7 @@ class Supervisor:
     def _tree_state(self) -> str:
         parts = [gitops.fingerprint(r) for r in self.repos] if self.repos else [self._workspace_fingerprint()]
         for p in (self.paths.plan, self.paths.notes):
-            parts.append(hashlib.sha1(read_text(p).encode()).hexdigest())
+            parts.append(hashlib.sha1(read_text(p).encode(), usedforsecurity=False).hexdigest())
         return "|".join(parts)
 
     # ---------------------------------------------------------------- protected files and live reload

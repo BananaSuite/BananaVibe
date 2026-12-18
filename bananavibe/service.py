@@ -39,7 +39,7 @@ class ServiceError(Exception):
 
 def unit_name(paths: Paths, cfg: Config) -> str:
     slug = re.sub(r"[^A-Za-z0-9_-]+", "-", cfg.name).strip("-")[:40] or "run"
-    digest = hashlib.sha1(str(paths.workspace).encode()).hexdigest()[:6]
+    digest = hashlib.sha1(str(paths.workspace).encode(), usedforsecurity=False).hexdigest()[:6]
     return f"bananavibe-{slug}-{digest}"
 
 
